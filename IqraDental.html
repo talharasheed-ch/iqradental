@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <title>Iqra Dental Clinic | Dr. Iqra Shabbir</title>
+  <!-- Bootstrap 5 CSS + Icons + Font Awesome + Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.3s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+
+    /* ========== THEME VARIABLES (DEFAULT/LIGHT) ========== */
+    body.theme-light {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8f9fc;
+      --text-primary: #1e2a3e;
+      --text-secondary: #4a5568;
+      --card-bg: #ffffff;
+      --card-border: rgba(0,0,0,0.05);
+      --navbar-bg: rgba(255,255,255,0.96);
+      --footer-bg: #f1f5f9;
+      --primary-color: #0d9488;    /* teal-600 */
+      --primary-hover: #0f766e;
+      --btn-outline: #0d9488;
+      --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+    }
+
+    /* DARK THEME */
+    body.theme-dark {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --text-primary: #e2e8f0;
+      --text-secondary: #cbd5e1;
+      --card-bg: #1e293b;
+      --card-border: rgba(255,255,255,0.08);
+      --navbar-bg: #0f172aee;
+      --footer-bg: #0f172a;
+      --primary-color: #2dd4bf;
+      --primary-hover: #5eead4;
+      --btn-outline: #2dd4bf;
+      --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    }
+
+    /* BLUE PROFESSIONAL THEME */
+    body.theme-blue {
+      --bg-primary: #eef2ff;
+      --bg-secondary: #e0e7ff;
+      --text-primary: #1e3a8a;
+      --text-secondary: #1e40af;
+      --card-bg: #ffffff;
+      --card-border: #c7d2fe;
+      --navbar-bg: #ffffffdd;
+      --footer-bg: #d9e6f5;
+      --primary-color: #2563eb;
+      --primary-hover: #1d4ed8;
+      --btn-outline: #2563eb;
+      --shadow-sm: 0 10px 25px -5px rgba(37, 99, 235, 0.15);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    /* global overrides */
+    .navbar {
+      background: var(--navbar-bg) !important;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      transition: background 0.2s;
+    }
+
+    .navbar-brand, .nav-link {
+      color: var(--text-primary) !important;
+      font-weight: 600;
+    }
+
+    .nav-link:hover {
+      color: var(--primary-color) !important;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      color: white;
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+    .btn-outline-primary {
+      border-color: var(--btn-outline);
+      color: var(--primary-color);
+    }
+    .btn-outline-primary:hover {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+      color: #fff;
+    }
+
+    .card, .service-card, .testimonial-card, .gallery-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+    .card:hover, .service-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .section-title {
+      color: var(--text-primary);
+      font-weight: 800;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: var(--primary-color);
+      border-radius: 4px;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+      padding: 100px 0 80px;
+    }
+
+    .footer {
+      background: var(--footer-bg);
+      color: var(--text-secondary);
+      padding: 40px 0 20px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .theme-btn {
+      background: transparent;
+      border: 1px solid var(--primary-color);
+      color: var(--primary-color);
+      border-radius: 30px;
+      padding: 5px 12px;
+      margin: 0 4px;
+      font-size: 0.8rem;
+      transition: 0.2s;
+    }
+    .theme-btn.active, .theme-btn:hover {
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .service-icon {
+      font-size: 2.8rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-card i {
+      color: var(--primary-color);
+      opacity: 0.7;
+    }
+
+    .contact-info i {
+      color: var(--primary-color);
+      width: 32px;
+      font-size: 1.2rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero-section {
+        padding: 60px 0 40px;
+        text-align: center;
+      }
+      .section-title:after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+  </style>
+</head>
+<body class="theme-light">
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-4" href="#">
+        <i class="fas fa-tooth me-2" style="color: var(--primary-color);"></i> 
+        IQRA DENTAL
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-semibold">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="d-flex gap-2 align-items-center">
+          <span class="me-1 small fw-semibold"><i class="fas fa-palette"></i></span>
+          <button class="theme-btn" data-theme="light"><i class="fas fa-sun me-1"></i>Light</button>
+          <button class="theme-btn" data-theme="dark"><i class="fas fa-moon me-1"></i>Dark</button>
+          <button class="theme-btn" data-theme="blue"><i class="fas fa-water me-1"></i>Blue</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION (HOME) -->
+  <section id="home" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="mb-3">
+            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill" style="background-color: var(--primary-color)20; color: var(--primary-color);">
+              Excellence in Dental Care
+            </span>
+          </div>
+          <!-- Primary Logo: IQRA DENTAL CLINIC (text based + enhanced) -->
+          <h1 class="display-3 fw-bold mb-3" style="color: var(--text-primary);">
+            <span style="color: var(--primary-color);">IQRA</span> DENTAL CLINIC
+          </h1>
+          <h2 class="h4 fw-semibold mb-3" style="color: var(--primary-color);">
+            Dr. Iqra Shabbir 
+            <span class="fs-5 text-secondary">| BDS, RDS</span>
+          </h2>
+          <p class="lead mb-4" style="color: var(--text-secondary);">
+            <strong class="fw-bold">CAESTHETIC & RESTORATIVE DENTIST</strong> <br>
+            Consultant Dental Surgeon with a passion for smile transformations & advanced restorative care.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#contact" class="btn btn-primary px-4 py-3 rounded-pill fw-semibold"><i class="fas fa-calendar-check me-2"></i>Book Appointment</a>
+            <a href="#services" class="btn btn-outline-primary px-4 py-3 rounded-pill fw-semibold"><i class="fas fa-stethoscope me-2"></i>Explore Services</a>
+          </div>
+          <div class="mt-4 d-flex gap-4">
+            <div><i class="fas fa-smile-wink text-primary me-1"></i> <span class="fw-semibold">500+</span> Happy Smiles</div>
+            <div><i class="fas fa-award text-primary me-1"></i> <span class="fw-semibold">10+</span> Years Experience</div>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center">
+          <div class="card border-0 shadow-lg p-4 rounded-4" style="background: var(--card-bg);">
+            <div class="mb-3">
+              <i class="fas fa-user-md fa-4x" style="color: var(--primary-color);"></i>
+            </div>
+            <h3 class="h5 fw-bold">Dr. Iqra Shabbir</h3>
+            <p class="mb-0">BDS, RDS, CAESTHETIC & RESTORATIVE DENTIST <br> Consultant Dental Surgeon</p>
+            <hr class="my-3">
+            <p class="small"><i class="fas fa-map-marker-alt"></i> Leading Dental Clinic · Advanced Aesthetic & Restorative Solutions</p>
+            <a href="#about" class="btn btn-sm btn-link text-decoration-none" style="color: var(--primary-color);">Meet the specialist →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="py-5">
+    <div class="container py-4">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6">
+          <h2 class="section-title fs-1 mb-4">About Dr. Iqra Shabbir</h2>
+          <p class="lead fw-semibold" style="color: var(--primary-color);">BDS, RDS | CAESTHETIC & RESTORATIVE DENTIST | Consultant Dental Surgeon</p>
+          <p style="color: var(--text-secondary);">Dr. Iqra Shabbir is a highly skilled dental surgeon specializing in aesthetic smile makeovers and full-mouth restorations. With advanced training in cosmetic dentistry and restorative procedures, she blends art and science to deliver natural, long-lasting results. Committed to patient comfort and modern dental techniques, she leads Iqra Dental Clinic with a patient-first philosophy.</p>
+          <div class="row mt-4">
+            <div class="col-6">
+              <i class="fas fa-certificate text-primary me-2"></i> Certified Implantologist
+            </div>
+            <div class="col-6">
+              <i class="fas fa-microscope text-primary me-2"></i> Laser Dentistry Expert
+            </div>
+            <div class="col-6 mt-2">
+              <i class="fas fa-tooth text-primary me-2"></i> Veneers & Smile Design
+            </div>
+            <div class="col-6 mt-2">
+              <i class="fas fa-heartbeat text-primary me-2"></i> Pain-free treatments
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card p-4 border-0 rounded-4">
+            <div class="d-flex gap-3 align-items-center mb-3">
+              <i class="fas fa-quote-left fa-2x" style="color: var(--primary-color);"></i>
+              <h5 class="mb-0 fw-bold">Creating confident smiles with precision & empathy.</h5>
+            </div>
+            <p class="mb-0">“Every patient deserves a personalized, gentle, and world-class dental experience — that’s what defines Iqra Dental Clinic.”</p>
+            <div class="mt-3 text-end fw-semibold">— Dr. Iqra Shabbir</div>
+          </div>
+          <div class="mt-4 bg-light p-3 rounded-3 text-center" style="background: var(--bg-secondary);">
+            <i class="fas fa-clinic-medical fa-2x me-2" style="color: var(--primary-color);"></i> 
+            <span class="fw-bold">IQRA DENTAL CLINIC</span> — Advanced Aesthetic & Restorative Center
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="services" class="py-5" style="background: var(--bg-secondary);">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <h2 class="section-title fs-1">Specialized Services</h2>
+        <p class="mt-3" style="color: var(--text-secondary);">Comprehensive dental care using cutting-edge technology</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="card service-card h-100 text-center p-4 rounded-4">
+            <div class="service-icon"><i class="fas fa-laugh-beam"></i></div>
+            <h4>Aesthetic Dentistry</h4>
+            <p>Smile makeovers, teeth whitening, composite bonding, and porcelain veneers for a radiant smile.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card service-card h-100 text-center p-4 rounded-4">
+            <div class="service-icon"><i class="fas fa-teeth-open"></i></div>
+            <h4>Restorative Dentistry</h4>
+            <p>Crowns, bridges, inlays/onlays, and full-mouth rehabilitation restoring function & aesthetics.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card service-card h-100 text-center p-4 rounded-4">
+            <div class="service-icon"><i class="fas fa-dental"></i></div>
+            <h4>Root Canal Therapy</h4>
+            <p>Painless RCT using rotary endodontics to preserve natural teeth with high success rates.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card service-card h-100 text-center p-4 rounded-4">
+            <div class="service-icon"><i class="fas fa-smile"></i></div>
+            <h4>Smile Design</h4>
+            <p>Digital smile analysis and mock-ups for predictable aesthetic results.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card service-card h-100 text-center p-4 rounded-4">
+            <div class="service-icon"><i class="fas fa-seedling"></i></div>
+            <h4>Pediatric Dentistry</h4>
+            <p>Gentle dental care for children, preventive treatments and fluoride applications.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card service-card h-100 text-center p-4 rounded-4">
+            <div class="service-icon"><i class="fas fa-tooth"></i></div>
+            <h4>Dental Implants</h4>
+            <p>Permanent tooth replacement with high-quality implants & guided surgery.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY / PORTFOLIO SECTION (dynamic dental work) -->
+  <section id="gallery" class="py-5">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <h2 class="section-title fs-1">Our Clinical Portfolio</h2>
+        <p class="mt-3" style="color: var(--text-secondary);">Smile transformations & successful restorations</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3">
+          <div class="card gallery-card h-100 border-0 rounded-4 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1660732205495-f65510d8180e?w=400&h=300&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8VmVuZWVycyUyMFRyYW5zZm9ybWF0aW9ufGVufDB8fDB8fHww" class="card-img-top" alt="Smile makeover">
+            <div class="card-body">
+              <h5 class="card-title">Veneers Transformation</h5>
+              <p class="small">Aesthetic bonding & composite veneers</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card gallery-card h-100 border-0 rounded-4 overflow-hidden">
+            <img src="https://media.istockphoto.com/id/1311049236/photo/3d-render-of-removable-snap-on-full-implant-denture-installation.webp?a=1&b=1&s=612x612&w=0&k=20&c=udxLtfEaiNEtwOkODfKogtJ_0Hxz2Yivhytxe0yrr6Q=" class="card-img-top" alt="Restoration">
+            <div class="card-body">
+              <h5 class="card-title">Full Mouth Rehab</h5>
+              <p class="small">Crowns & bridges case</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card gallery-card h-100 border-0 rounded-4 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1670250492416-570b5b7343b1?w=400&h=300&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dGVldGglMjB3aGl0ZW5pbmd8ZW58MHx8MHx8fDA%3D" class="card-img-top" alt="Whitening">
+            <div class="card-body">
+              <h5 class="card-title">Teeth Whitening</h5>
+              <p class="small">Zoom whitening result</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="card gallery-card h-100 border-0 rounded-4 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?w=400&h=300&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZGVudGFsJTIwaW1wbGFudHN8ZW58MHx8MHx8fDA%3D" class="card-img-top" alt="Implant">
+            <div class="card-body">
+              <h5 class="card-title">Dental Implant</h5>
+              <p class="small">Single tooth implant & crown</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section id="testimonials" class="py-5" style="background: var(--bg-secondary);">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <h2 class="section-title fs-1">Patient Stories</h2>
+        <p class="mt-3" style="color: var(--text-secondary);">What our patients say about their experience</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="card testimonial-card h-100 p-4 rounded-4">
+            <i class="fas fa-quote-left fa-2x mb-3"></i>
+            <p class="mb-3">"Dr. Iqra Shabbir completely changed my smile! The composite veneers look incredibly natural. Very professional and kind staff."</p>
+            <div class="mt-auto">
+              <h6 class="mb-0">— Ayesha Khan</h6>
+              <small>Smile Makeover</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card testimonial-card h-100 p-4 rounded-4">
+            <i class="fas fa-quote-left fa-2x mb-3"></i>
+            <p class="mb-3">"Amazing care! I was anxious about my root canal but the procedure was painless. Highly recommend the aesthetic & restorative expertise."</p>
+            <div class="mt-auto">
+              <h6 class="mb-0">— Bilal Ahmed</h6>
+              <small>Root Canal Treatment</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card testimonial-card h-100 p-4 rounded-4">
+            <i class="fas fa-quote-left fa-2x mb-3"></i>
+            <p class="mb-3">"Iqra Dental Clinic is a gem. Modern equipment, transparent pricing, and Dr. Iqra's attention to detail is unmatched. Love my new smile!"</p>
+            <div class="mt-auto">
+              <h6 class="mb-0">— Sana Tariq</h6>
+              <small>Cosmetic Dentistry</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="py-5">
+    <div class="container py-4">
+      <div class="row g-5">
+        <div class="col-lg-5">
+          <h2 class="section-title fs-1 mb-4">Get In Touch</h2>
+          <p class="mb-4" style="color: var(--text-secondary);">Schedule your consultation with Dr. Iqra Shabbir — modern dental care tailored for you.</p>
+          <div class="contact-info">
+            <div class="d-flex align-items-center mb-3">
+              <i class="fas fa-map-marker-alt me-3"></i>
+              <span>Shop No # 5, Tariq Arcade, Main PWD Road, Opposite Citi Lab, Block F Police Foundation. Islamabad, Pakistan</span>
+            </div>
+            <div class="d-flex align-items-center mb-3">
+              <i class="fas fa-phone-alt me-3"></i>
+              <span>+92 336 695 5556</span>
+            </div>
+            <div class="d-flex align-items-center mb-3">
+              <i class="fas fa-envelope me-3"></i>
+              <span>driqradental@gmail.com</span>
+            </div>
+            <div class="d-flex align-items-center mb-3">
+              <i class="fas fa-clock me-3"></i>
+              <span>Sat - Thu: 2:00 PM - 9:00 PM | Fri: Closed</span>
+            </div>
+          </div>
+          <div class="mt-4 d-flex gap-3">
+            <a href="#" class="text-primary fs-4"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="text-primary fs-4"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-primary fs-4"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="card p-4 rounded-4 border-0 shadow-sm">
+            <form id="contactForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-control" placeholder="Your name" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-control" placeholder="Email address" required>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Phone Number</label>
+                  <input type="tel" class="form-control" placeholder="Your contact number">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Message / Concern</label>
+                  <textarea rows="4" class="form-control" placeholder="Tell us about your dental needs..."></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary px-5 py-2 rounded-pill">Send Message <i class="fas fa-paper-plane ms-2"></i></button>
+                </div>
+                <div id="formFeedback" class="mt-2 small text-success"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container text-center">
+      <div class="row">
+        <div class="col-12">
+          <i class="fas fa-tooth me-2" style="color: var(--primary-color);"></i>
+          <span class="fw-bold">IQRA DENTAL CLINIC</span>
+          <p class="mt-3 small">© 2026 Dr. Iqra Shabbir – Aesthetic & Restorative Dentist | Advanced Dental Care</p>
+          <p class="small">BDS, RDS | Consultant Dental Surgeon | Creating beautiful, healthy smiles</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ========== MULTIPLE THEMES DYNAMIC ==========
+    const themeBtns = document.querySelectorAll('[data-theme]');
+    const body = document.body;
+
+    function setActiveThemeButton(theme) {
+      themeBtns.forEach(btn => {
+        if (btn.getAttribute('data-theme') === theme) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    function applyTheme(theme) {
+      // remove existing theme classes
+      body.classList.remove('theme-light', 'theme-dark', 'theme-blue');
+      body.classList.add(`theme-${theme}`);
+      localStorage.setItem('iqra_dental_theme', theme);
+      setActiveThemeButton(theme);
+    }
+
+    themeBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const theme = btn.getAttribute('data-theme');
+        applyTheme(theme);
+      });
+    });
+
+    // load saved theme from localStorage
+    const savedTheme = localStorage.getItem('iqra_dental_theme');
+    if (savedTheme && ['light', 'dark', 'blue'].includes(savedTheme)) {
+      applyTheme(savedTheme);
+    } else {
+      // default light
+      applyTheme('light');
+    }
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a.nav-link, .btn[href^="#"], a[href^="#"]:not(.theme-btn)').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId !== '#' && targetId.startsWith('#')) {
+          const targetElem = document.querySelector(targetId);
+          if (targetElem) {
+            e.preventDefault();
+            targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+
+    // simple contact form handler (demo)
+    const contactForm = document.getElementById('contactForm');
+    const feedbackDiv = document.getElementById('formFeedback');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        feedbackDiv.innerHTML = '<i class="fas fa-check-circle"></i> Thank you! Dr. Iqra\'s team will reach out shortly.';
+        feedbackDiv.style.color = 'var(--primary-color)';
+        contactForm.reset();
+        setTimeout(() => {
+          feedbackDiv.innerHTML = '';
+        }, 4000);
+      });
+    }
+  </script>
+</body>
+</html>
+```
